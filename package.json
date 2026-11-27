@@ -1,0 +1,49 @@
+{
+  "name": "xingchi-session-reset",
+  "version": "0.2.0",
+  "description": "Magpie Responses middleware: archive older transcript records before the model-turn limit while retaining recent native tool pairs.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gungod-99/magpie-xingchi-session-reset.git"
+  },
+  "homepage": "https://github.com/gungod-99/magpie-xingchi-session-reset#readme",
+  "bugs": {
+    "url": "https://github.com/gungod-99/magpie-xingchi-session-reset/issues"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-middleware",
+    "xingchiapi",
+    "responses",
+    "conversation-history"
+  ],
+  "scripts": {
+    "test": "bun test ./index.test.js"
+  },
+  "files": [
+    "index.middleware.js",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "readme": "README.md",
+  "magpie": {
+    "name": "星驰历史归档 · Magpie 插件",
+    "summary": {
+      "en": "Magpie Responses middleware for Xingchi API: archive older text history and retain recent tool pairs.",
+      "zh": "星驰 API 的 Magpie Responses 中间件：归档较早文字历史，保留近期工具调用配对。"
+    },
+    "middleware": "./index.middleware.js",
+    "options": {
+      "all": false,
+      "providers": ["xingchiapi"],
+      "dropReasoning": true,
+      "maxModelTurns": 80,
+      "keepRecentModelTurns": 24,
+      "diagnostics": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+.verify/
+dist/
+.env
+.env.*
+*.log
