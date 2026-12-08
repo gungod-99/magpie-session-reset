@@ -18,12 +18,12 @@ Magpie Responses middleware and settings page for complete ordered text-history 
 也可一条命令安装：
 
 ```sh
-magpie plugin add github:gungod-99/magpie-xingchi-session-reset#v0.4.0
+magpie plugin add github:gungod-99/magpie-xingchi-session-reset#main
 ```
 
-Windows 用户可下载 [最新 Release](https://github.com/gungod-99/magpie-xingchi-session-reset/releases/latest) 的源码 ZIP，解压后双击 `install.cmd`。Magpie 命令不在 PATH、离线 tgz 安装和旧版本迁移方法见[安装配置教程](docs/安装配置教程.md)。
+Windows 用户可下载 [main 源码 ZIP](https://github.com/gungod-99/magpie-xingchi-session-reset/archive/refs/heads/main.zip)，解压后双击 `install.cmd`。Magpie 命令不在 PATH、离线 tgz 安装和旧版本迁移方法见[安装配置教程](docs/安装配置教程.md)。[Release](https://github.com/gungod-99/magpie-xingchi-session-reset/releases/latest) 中的包保留对应发布版本，旧包内的安装脚本可能仍使用固定标签。
 
-命令固定到本版标签，避免旧 GitHub 分支安装缓存继续使用 0.3.1。更新到以后版本时使用该版发布页给出的标签。
+推荐来源明确跟随 `main`，之后在插件列表点击本插件的 **更新** 即可安装该分支的新提交。已安装 `#v0.4.0` 的用户执行上述命令切换一次，无需卸载，原有规则和启停设置会保留。固定版本标签用于复现指定版本，不会自动切换到下一个版本；`v0.4.0` 附注标签还会触发部分 Magpie 版本的更新误报，详情见[教程常见问题](docs/安装配置教程.md#7-常见问题)。
 
 官方 `magpie://plugin?name=…` 外部安装链接只接受 npm 包名，本项目从 GitHub 分发。可直接使用发现页的 Install 或上述 CLI 命令；无需构造 GitHub 深链接。
 
@@ -85,7 +85,7 @@ magpie plugin on xingchi-session-reset
 magpie plugin rm xingchi-session-reset
 ```
 
-`update` 会更新所有已装插件。升级后打开 **会话历史保护** 检查旧规则，再保存完成迁移。已有本地目录或 tgz 版本时，按[教程](docs/安装配置教程.md)去重，避免两个版本同时生效。
+只更新本插件时，在 Magpie 插件列表点击它的 **更新**；推荐的 `#main` 来源按分支提交检查更新。CLI 的 `update` 会更新所有已装插件。升级后打开 **会话历史保护** 检查旧规则，再保存完成迁移。已有本地目录或 tgz 版本时，按[教程](docs/安装配置教程.md)去重，避免两个版本同时生效。
 
 ## 开发与验证
 
