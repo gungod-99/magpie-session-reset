@@ -18,10 +18,12 @@ Magpie Responses middleware and settings page for complete ordered text-history 
 也可一条命令安装：
 
 ```sh
-magpie plugin add github:gungod-99/magpie-xingchi-session-reset
+magpie plugin add github:gungod-99/magpie-xingchi-session-reset#v0.4.0
 ```
 
 Windows 用户可下载 [最新 Release](https://github.com/gungod-99/magpie-xingchi-session-reset/releases/latest) 的源码 ZIP，解压后双击 `install.cmd`。Magpie 命令不在 PATH、离线 tgz 安装和旧版本迁移方法见[安装配置教程](docs/安装配置教程.md)。
+
+命令固定到本版标签，避免旧 GitHub 分支安装缓存继续使用 0.3.1。更新到以后版本时使用该版发布页给出的标签。
 
 官方 `magpie://plugin?name=…` 外部安装链接只接受 npm 包名，本项目从 GitHub 分发。可直接使用发现页的 Install 或上述 CLI 命令；无需构造 GitHub 深链接。
 

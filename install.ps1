@@ -23,7 +23,7 @@ try {
         throw 'MagpiePath must point to the Magpie executable.'
     }
 
-    & $MagpiePath plugin add 'github:gungod-99/magpie-xingchi-session-reset'
+    & $MagpiePath plugin add 'github:gungod-99/magpie-xingchi-session-reset#v0.4.0'
     if ($LASTEXITCODE -ne 0) {
         throw "Magpie plugin installation failed (exit $LASTEXITCODE)."
     }
