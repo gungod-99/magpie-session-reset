@@ -7,6 +7,9 @@ param(
 $ErrorActionPreference = 'Stop'
 
 try {
+    if ($PSBoundParameters.ContainsKey('ProviderId') -and [string]::IsNullOrWhiteSpace($ProviderId)) {
+        throw 'ProviderId must not be empty. Omit it to choose providers in the plugin page.'
+    }
     if ([string]::IsNullOrWhiteSpace($MagpiePath)) {
         $command = Get-Command magpie -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
         if (-not $command) {
@@ -26,15 +29,15 @@ try {
     }
 
     if ($PSBoundParameters.ContainsKey('ProviderId')) {
-        if ([string]::IsNullOrWhiteSpace($ProviderId)) {
-            throw 'ProviderId must be the actual provider ID shown by magpie providers.'
-        }
         $options = @{
             all = $false
-            providers = @($ProviderId)
-            maxModelTurns = 80
-            keepRecentModelTurns = 24
-            dropReasoning = $true
+            rules = @(@{
+                providerId = $ProviderId
+                enabled = $true
+                maxModelTurns = 80
+                keepRecentModelTurns = 24
+                dropReasoning = $true
+            })
             diagnostics = $false
         } | ConvertTo-Json -Compress
         if ($PSVersionTable.PSVersion.Major -lt 7 -or
@@ -48,11 +51,11 @@ try {
         }
     }
 
-    & $MagpiePath plugin list --json
+    $null = & $MagpiePath plugin list --json
     if ($LASTEXITCODE -ne 0) {
         throw "The plugin was installed, but listing plugins failed (exit $LASTEXITCODE)."
     }
-    Write-Output 'Installed xingchi-session-reset. Default provider ID: xingchiapi. Existing plugin options are preserved unless -ProviderId is passed.'
+    Write-Output 'Installed xingchi-session-reset. Open Magpie > Plugins > Conversation history, then choose a provider, adjust the rule, and save. Existing plugin options are preserved unless -ProviderId is passed.'
 } catch {
     Write-Error $_
     exit 1

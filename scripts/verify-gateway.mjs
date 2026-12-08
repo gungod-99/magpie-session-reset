@@ -1,5 +1,6 @@
 import {writeFile} from "node:fs/promises"
 import {sanitize} from "../index.middleware.js"
+import manifest from "../package.json" with {type: "json"}
 
 const endpoint = process.env.MAGPIE_GATEWAY_URL || "http://127.0.0.1:3425/v1/responses"
 const model = process.env.MAGPIE_TEST_MODEL || "xingchiapi/gpt-6.1-sol"
@@ -101,5 +102,5 @@ for (const [name, fixture] of [["long_history_failed_plan_array", longHistory()]
   reports.push(result)
   console.log(JSON.stringify(result))
 }
-if (reportPath) await writeFile(reportPath, JSON.stringify({version: "0.3.1", reports}, null, 2) + "\n")
+if (reportPath) await writeFile(reportPath, JSON.stringify({version: manifest.version, reports}, null, 2) + "\n")
 if (reports.some(report => !report.passed)) process.exitCode = 1

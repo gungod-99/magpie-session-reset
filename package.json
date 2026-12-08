@@ -1,7 +1,7 @@
 {
   "name": "xingchi-session-reset",
-  "version": "0.3.1",
-  "description": "Magpie Responses middleware: preserve ordered user requirements and bounded task checkpoints with safe legacy migration and validated plan results.",
+  "version": "0.4.0",
+  "description": "Magpie plugin with provider rule settings and complete ordered conversation history archives that retain tool arguments and completion evidence.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -21,8 +21,9 @@
     "conversation-history"
   ],
   "scripts": {
-    "test": "bun test ./index.test.js",
-    "verify:gateway": "bun ./scripts/verify-gateway.mjs"
+    "test": "bun test ./index.test.js ./config.test.js ./scripts/verify-client.test.js",
+    "verify:gateway": "bun ./scripts/verify-gateway.mjs",
+    "verify:client": "bun ./scripts/verify-client.mjs"
   },
   "files": [
     "index.middleware.js",
@@ -30,16 +31,24 @@
     "CHANGELOG.md",
     "LICENSE",
     "docs",
-    "scripts"
+    "scripts/verify-client.mjs",
+    "scripts/verify-gateway.mjs",
+    "page"
   ],
   "readme": "README.md",
   "magpie": {
-    "name": "星驰历史归档 · Magpie 插件",
+    "name": "会话历史保护 · Magpie 插件",
     "summary": {
-      "en": "Magpie Responses middleware for Xingchi API: preserve user requirements and task checkpoints across history rollover.",
-      "zh": "星驰 API 的 Magpie Responses 中间件：保留用户要求、任务检查点和近期工具配对。"
+      "en": "Configure provider rules in a plugin page and keep ordered conversation records across history rollover.",
+      "zh": "在插件页面选择供应商与轮数，完整保留归档文字、工具参数、结果与任务顺序。"
     },
     "middleware": "./index.middleware.js",
+    "page": {
+      "title": "Conversation history",
+      "titles": {"zh": "会话历史保护"},
+      "file": "page/index.html"
+    },
+    "permissions": ["providers:list"],
     "options": {
       "all": false,
       "providers": ["xingchiapi"],
