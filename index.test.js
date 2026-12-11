@@ -256,7 +256,7 @@ describe("complete ordered history archives and epoch stability", () => {
     const original = insertEarly(messages(), planRecords("accepted_plan", [{step: "VERIFY", status: "pending"}], "Plan updated"))
     const sharedState = {}
     const first = onRequest(original, {protocol: "responses", options, state: sharedState})
-    expect(sharedState.sessionReset.version).toBe("0.5.0")
+    expect(sharedState.sessionReset.version).toBe("0.6.0")
 
     // Same request lifecycle (shared state, same rule) -> onProvider skips redundant re-serialization
     const skipped = onProvider(first, {protocol: "responses", provider: {id: "relay-a"}, options, state: sharedState})
@@ -267,7 +267,7 @@ describe("complete ordered history archives and epoch stability", () => {
     const second = onProvider(first, freshContext)
     expect(second).toEqual(first)
     expect(expand(second.input)).toEqual(original.input)
-    expect(freshContext.state.sessionReset.version).toBe("0.5.0")
+    expect(freshContext.state.sessionReset.version).toBe("0.6.0")
     expect(freshContext.state.sessionReset.modelItemsSentBefore).toBe(first.input.filter(item => item.role === "assistant" || item.type === "function_call").length)
     expect(freshContext.state.sessionReset.modelItemsSentAfter).toBe(first.input.filter(item => item.role === "assistant" || item.type === "function_call").length)
 
@@ -558,7 +558,7 @@ describe("native tool boundaries, caching, normalization and routing", () => {
     const context = {protocol: "responses", provider: {id: "relay-a"}, options, state: {}}
     expect(onRequest(request, context)).toBeUndefined()
     expect(expand(onProvider(request, context).input)).toEqual(request.input)
-    expect(context.state.sessionReset.version).toBe("0.5.0")
+    expect(context.state.sessionReset.version).toBe("0.6.0")
   })
 
   test("does not apply an empty rules list even when legacy providers or all are present", () => {

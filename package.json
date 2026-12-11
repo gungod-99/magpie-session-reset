@@ -1,9 +1,10 @@
 {
   "name": "magpie-session-reset",
-  "version": "0.5.0",
-  "description": "Magpie plugin with multi-provider rule settings, epoch-aligned cache-friendly history rollover, dual model/user turn-limit protection, and complete ordered conversation archives.",
+  "version": "0.6.0",
+  "description": "Magpie plugin with multi-provider rule settings, enabled-only provider discovery, paginated rollover/diagnostic logs, epoch-aligned cache-friendly history rollover, and dual model/user turn-limit protection.",
   "type": "module",
   "license": "MIT",
+  "main": "./service.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gungod-99/magpie-session-reset.git"
@@ -15,41 +16,52 @@
   "keywords": [
     "magpie",
     "magpie-plugin",
+    "magpie-page",
     "magpie-middleware",
     "responses",
     "session-reset",
     "conversation-history"
   ],
   "scripts": {
-    "test": "bun test ./index.test.js ./config.test.js ./scripts/verify-client.test.js",
+    "test": "bun test ./index.test.js ./config.test.js ./service.test.js ./scripts/verify-client.test.js",
     "verify:gateway": "bun ./scripts/verify-gateway.mjs",
     "verify:client": "bun ./scripts/verify-client.mjs"
   },
   "files": [
     "index.middleware.js",
+    "hooks.js",
+    "service.js",
+    "lib",
+    "page",
+    "ui",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
     "docs",
     "scripts/verify-client.mjs",
-    "scripts/verify-gateway.mjs",
-    "page"
+    "scripts/verify-gateway.mjs"
   ],
   "readme": "README.md",
   "magpie": {
     "name": "会话历史保护 · Magpie 插件",
     "summary": {
-      "en": "Configure multi-provider rules in a plugin page and keep ordered, cache-friendly conversation records across history rollovers.",
-      "zh": "在插件页面为多个供应商设置轮数规则，按分段无损归档并保留提示词缓存、工具参数、结果与任务顺序。"
+      "en": "Configure multi-provider rules for active providers, browse/delete paginated rollover logs, and keep cache-friendly lossless archives.",
+      "zh": "仅列出已开启供应商，提供分页历史与诊断日志管理，按分段无损归档并保持高提示词缓存命中。"
     },
     "middleware": "./index.middleware.js",
+    "hooks": "./hooks.js",
     "page": {
       "title": "Conversation history",
       "titles": {"zh": "会话历史保护"},
-      "file": "page/index.html"
+      "file": "page/index.html",
+      "service": {
+        "port": 3489,
+        "option": "port"
+      }
     },
-    "permissions": ["providers:list"],
+    "permissions": [],
     "options": {
+      "port": 3489,
       "all": false,
       "rules": [],
       "dropReasoning": true,
