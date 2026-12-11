@@ -23,7 +23,7 @@ try {
         throw 'MagpiePath must point to the Magpie executable.'
     }
 
-    & $MagpiePath plugin add 'github:gungod-99/magpie-xingchi-session-reset#main'
+    & $MagpiePath plugin add 'github:gungod-99/magpie-session-reset#main'
     if ($LASTEXITCODE -ne 0) {
         throw "Magpie plugin installation failed (exit $LASTEXITCODE)."
     }
@@ -45,7 +45,7 @@ try {
             $PSNativeCommandArgumentPassing -eq 'Legacy') {
             $options = $options.Replace('"', '\"')
         }
-        & $MagpiePath plugin options 'xingchi-session-reset' $options
+        & $MagpiePath plugin options 'magpie-session-reset' $options
         if ($LASTEXITCODE -ne 0) {
             throw "The plugin was installed, but provider configuration failed (exit $LASTEXITCODE)."
         }
@@ -55,7 +55,7 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "The plugin was installed, but listing plugins failed (exit $LASTEXITCODE)."
     }
-    Write-Output 'Installed xingchi-session-reset. Open Magpie > Plugins > Conversation history, then choose a provider, adjust the rule, and save. Existing plugin options are preserved unless -ProviderId is passed.'
+    Write-Output 'Installed magpie-session-reset. Open Magpie > Plugins > Conversation history, then choose your providers, adjust rules, and save. Existing plugin options are preserved unless -ProviderId is passed.'
 } catch {
     Write-Error $_
     exit 1

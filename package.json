@@ -1,23 +1,23 @@
 {
-  "name": "xingchi-session-reset",
-  "version": "0.4.0",
-  "description": "Magpie plugin with provider rule settings and complete ordered conversation history archives that retain tool arguments and completion evidence.",
+  "name": "magpie-session-reset",
+  "version": "0.5.0",
+  "description": "Magpie plugin with multi-provider rule settings, epoch-aligned cache-friendly history rollover, dual model/user turn-limit protection, and complete ordered conversation archives.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gungod-99/magpie-xingchi-session-reset.git"
+    "url": "git+https://github.com/gungod-99/magpie-session-reset.git"
   },
-  "homepage": "https://github.com/gungod-99/magpie-xingchi-session-reset#readme",
+  "homepage": "https://github.com/gungod-99/magpie-session-reset#readme",
   "bugs": {
-    "url": "https://github.com/gungod-99/magpie-xingchi-session-reset/issues"
+    "url": "https://github.com/gungod-99/magpie-session-reset/issues"
   },
   "keywords": [
     "magpie",
     "magpie-plugin",
     "magpie-middleware",
-    "xingchiapi",
     "responses",
+    "session-reset",
     "conversation-history"
   ],
   "scripts": {
@@ -39,8 +39,8 @@
   "magpie": {
     "name": "会话历史保护 · Magpie 插件",
     "summary": {
-      "en": "Configure provider rules in a plugin page and keep ordered conversation records across history rollover.",
-      "zh": "在插件页面选择供应商与轮数，完整保留归档文字、工具参数、结果与任务顺序。"
+      "en": "Configure multi-provider rules in a plugin page and keep ordered, cache-friendly conversation records across history rollovers.",
+      "zh": "在插件页面为多个供应商设置轮数规则，按分段无损归档并保留提示词缓存、工具参数、结果与任务顺序。"
     },
     "middleware": "./index.middleware.js",
     "page": {
@@ -51,7 +51,7 @@
     "permissions": ["providers:list"],
     "options": {
       "all": false,
-      "providers": ["xingchiapi"],
+      "rules": [],
       "dropReasoning": true,
       "maxModelTurns": 80,
       "keepRecentModelTurns": 24,

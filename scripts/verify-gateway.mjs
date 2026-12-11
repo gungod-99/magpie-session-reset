@@ -3,7 +3,7 @@ import {sanitize} from "../index.middleware.js"
 import manifest from "../package.json" with {type: "json"}
 
 const endpoint = process.env.MAGPIE_GATEWAY_URL || "http://127.0.0.1:3425/v1/responses"
-const model = process.env.MAGPIE_TEST_MODEL || "xingchiapi/gpt-6.1-sol"
+const model = process.env.MAGPIE_TEST_MODEL || "omni/gpt-6.1-sol"
 const apiKey = process.env.MAGPIE_GATEWAY_API_KEY || "magpie-local-verification"
 const reportIndex = process.argv.indexOf("--report")
 const reportPath = reportIndex >= 0 ? process.argv[reportIndex + 1] : undefined

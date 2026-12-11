@@ -22,6 +22,10 @@ test("legacy all providers and unavailable provider IDs remain visible", () => {
   expect(unavailable.rules[0].providerId).toBe("retired-provider")
 })
 
+test("empty options without legacy selectors default to empty rules without migration notice", () => {
+  expect(config.loadOptions({}, providers)).toEqual({rules: [], migrated: false, wasAll: false})
+})
+
 test("explicit rules override legacy selectors and empty rules disable all", () => {
   expect(config.loadOptions({all: true, providers: ["other"], rules: []}, providers))
     .toEqual({rules: [], migrated: false, wasAll: false})

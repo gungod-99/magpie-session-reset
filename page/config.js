@@ -21,9 +21,12 @@
       if (!Array.isArray(options.rules)) throw new Error("规则列表格式无效，请检查插件配置。")
       return {rules: options.rules.map(normalizeRule), migrated: false, wasAll: false}
     }
+    if (options.all !== true && !Array.isArray(options.providers)) {
+      return {rules: [], migrated: false, wasAll: false}
+    }
     const selected = options.all === true
       ? providers.map(provider => provider.id)
-      : Array.isArray(options.providers) ? options.providers : ["xingchiapi"]
+      : options.providers
     const rules = []
     const seen = new Set()
     for (const selectedId of selected) {

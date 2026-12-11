@@ -7,7 +7,7 @@ import {fileURLToPath, pathToFileURL} from "node:url"
 import * as zlib from "node:zlib"
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..")
-const defaultEndpoint = "https://api.xingchiapi.com/v1/responses"
+const defaultEndpoint = "http://127.0.0.1:3425/v1/responses"
 const outputSchema = {
   type: "object", additionalProperties: false, required: ["action", "target", "evidence"],
   properties: {

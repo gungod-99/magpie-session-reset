@@ -89,8 +89,8 @@
         <form id="rule-form" novalidate>
           <div class="fields">
             <label class="field full">供应商<select id="provider" required aria-describedby="provider-hint"></select><span class="hint" id="provider-hint">选择 Magpie 中已配置的供应商，每个供应商可设置一条规则。</span></label>
-            <label class="field">触发轮数<input id="max-turns" type="number" min="2" max="95" step="1" required aria-describedby="max-hint"><span class="hint" id="max-hint">按模型回复及工具调用项计数，达到阈值时滚动历史，范围为 2–95。</span></label>
-            <label class="field">保留近期轮数<input id="keep-turns" type="number" min="1" max="94" step="1" required aria-describedby="keep-hint"><span class="hint" id="keep-hint">近期回复保留原生格式，较早文字按顺序完整归档；须小于触发轮数。</span></label>
+            <label class="field">触发轮数<input id="max-turns" type="number" min="2" max="95" step="1" required aria-describedby="max-hint"><span class="hint" id="max-hint">同时统计模型输出项与用户轮次，达到阈值时按分段 Epoch 滚动归档，范围为 2–95。</span></label>
+            <label class="field">保留近期轮数<input id="keep-turns" type="number" min="1" max="94" step="1" required aria-describedby="keep-hint"><span class="hint" id="keep-hint">每次分段滚动后至少保留的近期原生轮数，分段内保持归档前缀稳定以提升提示词缓存命中；须小于触发轮数。</span></label>
           </div>
           <div class="checks">
             <label class="toggle"><input id="rule-enabled" type="checkbox" checked>启用此规则</label>
